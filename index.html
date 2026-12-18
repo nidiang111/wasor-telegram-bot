@@ -401,16 +401,16 @@
 <title>Tracker Wasor TBC Kota Madiun</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{box-sizing:border-box;--bg:#fff0f5;--card:#fff9fa;--tx:#2d1b2e;--mu:#8a6b8c;--bd:#f0d5e3;--ac:#c25d8c;--acb:#fad4e3;--red:#d64562;--redb:#fce0e9;--amb:#8a5a00;--ambb:#fdf1d8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1218;--card:#241822;--tx:#e8d7de;--mu:#7a6378;--bd:#3b2a3a;--ac:#e28bb0;--acb:#3a2233;--red:#f08a9e;--redb:#3b1d28;--amb:#e8b95a;--ambb:#3a2f17}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1218;--card:#241822;--tx:#e8d7de;--mu:#7a6378;--bd:#3b2a3a;--ac:#e28bb0;--acb:#3a2233;--red:#f08a9e;--redb:#3b1d28;--amb:#e8b95a;--ambb:#3a2f17}
+:root{box-sizing:border-box;--bg:#F3F6FA;--card:#FFFFFF;--tx:#263445;--mu:#68778A;--bd:#DCE4ED;--ac:#168C83;--acb:#E0F2EF;--navy:#183153;--red:#C84B4B;--redb:#FCEAEA;--amb:#986515;--ambb:#FFF3D9;--green:#168C83}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101B2A;--card:#18283B;--tx:#E7EDF5;--mu:#A8B6C7;--bd:#30445B;--ac:#43B6A8;--acb:#203F43;--navy:#0B1624;--red:#F08080;--redb:#482B35;--amb:#E6B85C;--ambb:#45391F;--green:#43B6A8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101B2A;--card:#18283B;--tx:#E7EDF5;--mu:#A8B6C7;--bd:#30445B;--ac:#43B6A8;--acb:#203F43;--navy:#0B1624;--red:#F08080;--redb:#482B35;--amb:#E6B85C;--ambb:#45391F;--green:#43B6A8}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ac);z-index:100;padding:6px 14px;height:auto}
+header{position:sticky;top:0;left:0;right:0;background:var(--navy);color:#fff;border-bottom:3px solid var(--ac);z-index:100;padding:9px 14px;height:auto;box-shadow:0 2px 10px rgba(15,35,55,.12)}
 header h1{font-size:15px;margin:0 0 1px;font-weight:700}
-header .sub{color:var(--mu);font-size:10px;margin:0 0 2px}
-header .sub strong{font-size:11px;color:var(--tx);display:block}
+header .sub{color:#C6D4E3;font-size:10px;margin:0 0 2px}
+header .sub strong{font-size:11px;color:#fff;display:block}
 header .sub small{font-size:9px}
 nav{display:flex;gap:4px;overflow-x:auto;padding:4px 0 0;margin:0;flex-wrap:wrap}
 nav button{white-space:nowrap;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:11px}
@@ -431,7 +431,22 @@ textarea{min-height:70px;resize:vertical}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mu)}
-.stat.a b{color:var(--amb)}
+.stat.a b{color:var(--green)}
+.stat.overdue b{color:var(--red)}
+.progress-track{height:12px;background:var(--bd);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--ac);border-radius:99px;transition:width .2s}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{text-align:center;font-size:11px;font-weight:700;color:var(--mu);padding:5px 0}
+.calendar-day{min-height:58px;padding:5px 3px;border:1px solid var(--bd);border-radius:8px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.calendar-day.outside{opacity:.35}
+.calendar-day.today{border:2px solid var(--ac)}
+.calendar-day.selected{background:var(--acb);border:2px solid var(--ac);font-weight:700}
+.calendar-day .day-count{font-size:10px;line-height:1.2;color:var(--ac);font-weight:700}
+.calendar-day.has-overdue .day-count{color:var(--red)}
+.calendar-day:disabled{cursor:default;opacity:.35}
+.calendar-detail{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd)}
+@media(max-width:520px){.calendar-day{min-height:48px;padding:4px 1px}.calendar-grid{gap:3px}.calendar-day .day-count{font-size:9px}}
 .row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd)}
 .row:first-of-type{border-top:0}
 .row .m{flex:1;min-width:0}.t{font-weight:600}.t.d{text-decoration:line-through;color:var(--mu)}
@@ -498,6 +513,7 @@ const DEF={topics:[
 
 let S;try{S=JSON.parse(localStorage.getItem(K))||DEF}catch(e){S=DEF}
 let tab='home',fTopic='',fStat='open',logDate=TODAY,msg='',sbarExp={},chartPeriod='month',sbarCollapsed={},repType='harian';
+let calendarMonth=TODAY.slice(0,7)+'-01',selectedCalendarDate=TODAY;
 let editTaskId=null,editRefId=null,editAccountId=null;
 let cloudSaveQueue=Promise.resolve(),cloudReady=false,cloudStatus='Menghubungkan…',lastCloudFingerprint='';
 
@@ -580,6 +596,8 @@ async function bootTracker(){
   if(!Array.isArray(S.tasks))S.tasks=[];
   if(!Array.isArray(S.logs))S.logs=[];
   if(!Array.isArray(S.refs))S.refs=[];
+  if(!Array.isArray(S.accounts))S.accounts=DEF.accounts.map(a=>({...a,id:uid()}));
+  S.accounts.forEach(a=>{if(!a.id)a.id=uid();if(!Array.isArray(a.items))a.items=[]});
   cloudReady=true;sortTopics();lastCloudFingerprint=cloudFingerprint(cloudPayload());setCloudStatus('Tersinkron');render();
  }catch(e){
   console.error(e);
@@ -589,6 +607,7 @@ async function bootTracker(){
 
 const tn=id=>(S.topics.find(t=>t.id==id)||{name:'—'}).name;
 function sortTopics(){S.topics.sort((a,b)=>a.name.localeCompare(b.name))}
+S.accounts=S.accounts||DEF.accounts.map(a=>({...a,id:uid()}));S.accounts.forEach(a=>{if(!a.id)a.id=uid();if(!Array.isArray(a.items))a.items=[]});
 sortTopics();
 
 const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'}):'';
@@ -703,64 +722,54 @@ function renderSidebar(){
  const open=S.tasks.filter(t=>!t.done);
  const todayTasks=open.filter(t=>t.due===TODAY);
  const week7Tasks=open.filter(t=>t.due>TODAY&&t.due<=addDays(TODAY,7));
- const monthTasks=open.filter(t=>t.due>addDays(TODAY,7)&&t.due<=addDays(TODAY,30));
-
- let html=``;
+ const monthTasks=open.filter(t=>t.due>TODAY&&t.due<=addDays(TODAY,30));
+ const overdue=open.filter(t=>t.due&&t.due<TODAY);
+ let html='';
  const sections=[
   {id:'today',title:'Tugas Hari Ini',count:todayTasks.length,tasks:todayTasks},
   {id:'week7',title:'Tugas 7 Hari Ke Depan',count:week7Tasks.length,tasks:week7Tasks},
-  {id:'month',title:'Tugas Satu Bulan Ke Depan',count:monthTasks.length,tasks:monthTasks}
+  {id:'month',title:'Tugas 30 Hari Ke Depan',count:monthTasks.length,tasks:monthTasks},
+  {id:'overdue',title:'Tugas Terlambat',count:overdue.length,tasks:overdue}
  ];
-
  sections.forEach(sec=>{
   const collapsed=sbarCollapsed[sec.id];
-  const toggle=sec.tasks.length?`onclick="sbarCollapsed['${sec.id}']=!sbarCollapsed['${sec.id}'];render()"`:' style="pointer-events:none;opacity:.5"';
-  html+=`<div class="sidebar-section">
-  <div class="sidebar-section-header ${collapsed?'collapsed':''}" ${toggle}>
-  <span class="toggle">▶</span>
-  <strong style="flex:1">${sec.title}</strong> <span class="tag">${sec.count}</span>
-  </div>
-  <div class="sidebar-section-content ${collapsed?'hidden':''}">
-  ${sec.tasks.length?sec.tasks.map(t=>taskRow(t,true,true)).join(''):'<div class="empty">Tidak ada tugas.</div>'}
-  </div>
-  </div>`;
+  const toggle=sec.tasks.length?`onclick="sbarCollapsed['${sec.id}']=!sbarCollapsed['${sec.id}'];render()"`:' style="pointer-events:none;opacity:.55"';
+  html+=`<div class="sidebar-section"><div class="sidebar-section-header ${collapsed?'collapsed':''}" ${toggle}><span class="toggle">▶</span><strong style="flex:1">${sec.title}</strong><span class="tag ${sec.id==='overdue'&&sec.count?'r':''}">${sec.count}</span></div><div class="sidebar-section-content ${collapsed?'hidden':''}">${sec.tasks.length?sec.tasks.map(t=>taskRow(t,true,true)).join(''):'<div class="empty">Tidak ada tugas.</div>'}</div></div>`;
  });
-
- html+=`<div class="card">
- <h2>Per topik</h2>
- ${open.length?S.topics.map(topic=>{
-  const tasks=open.filter(t=>t.topic===topic.id);
-  if(!tasks.length)return '';
-  const exp=sbarExp[topic.id];
-  return `<div class="topic-item">
-  <div class="topic-header ${exp?'exp':''}" onclick="sbarExp['${topic.id}']=!sbarExp['${topic.id}'];render()">
-  <span class="ic">▼</span> <strong>${esc(topic.name)}</strong> <span class="tag">${tasks.length}</span>
-  </div>
-  ${exp?`<div style="padding:8px">${tasks.map(t=>`<div style="margin-bottom:6px"><input type="checkbox" class="chk" onchange="toggle('${t.id}')"><strong style="margin-left:6px;cursor:pointer" onclick="toggle('${t.id}')">${esc(t.title)}</strong><br><span class="meta">${t.due?fmt(t.due):''}</span></div>`).join('')}</div>`:''}
-  </div>`;
- }).join(''):'<div class="empty">Semua selesai.</div>'}
- </div>
- <div class="card">
- <h2>Statistik</h2>
- <div class="flex" style="margin-bottom:8px"><button class="sm ${chartPeriod==='week'?'on':''}" onclick="chartPeriod='week';render()">7 hari</button><button class="sm ${chartPeriod==='month'?'on':''}" onclick="chartPeriod='month';render()">30 hari</button></div>
- ${renderChart()}
- </div>`;
  document.getElementById('sidebar').innerHTML=html;
 }
 
+function monthLabel(dateStr){return new Date(dateStr+'T00:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}
+function shiftCalendarMonth(delta){
+ const d=new Date(calendarMonth+'T00:00:00');d.setMonth(d.getMonth()+delta);calendarMonth=iso(new Date(d.getFullYear(),d.getMonth(),1));render();
+}
+function selectCalendarDate(dateStr){selectedCalendarDate=dateStr;calendarMonth=dateStr.slice(0,7)+'-01';render()}
+function calendarMarkup(){
+ const [yy,mm]=calendarMonth.split('-').map(Number);const first=new Date(yy,mm-1,1);const last=new Date(yy,mm,0);
+ const offset=(first.getDay()+6)%7;const cells=Math.ceil((offset+last.getDate())/7)*7;
+ const start=new Date(yy,mm-1,1-offset);const weekdays=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+ let html=weekdays.map(d=>`<div class="calendar-weekday">${d}</div>`).join('');
+ for(let i=0;i<cells;i++){
+  const dt=new Date(start);dt.setDate(start.getDate()+i);const key=iso(dt);const inMonth=dt.getMonth()===mm-1;
+  const tasks=S.tasks.filter(t=>t.due===key);const open=tasks.filter(t=>!t.done);const late=open.some(t=>t.due<TODAY);
+  const cls=['calendar-day',!inMonth?'outside':'',key===TODAY?'today':'',key===selectedCalendarDate?'selected':'',open.length?'has-tasks':'',late?'has-overdue':''].filter(Boolean).join(' ');
+  html+=`<button class="${cls}" onclick="selectCalendarDate('${key}')"><span>${dt.getDate()}</span>${tasks.length?`<span class="day-count">${open.length} belum selesai${tasks.length!==open.length?' · '+(tasks.length-open.length)+' selesai':''}</span>`:''}</button>`;
+ }
+ return `<div class="calendar-grid">${html}</div>`;
+}
 function vHome(){
- const open=S.tasks.filter(t=>!t.done);
- const td=open.filter(t=>t.due===TODAY);
- const todayLogs=S.logs.filter(l=>l.date===TODAY).length;
- const todayDone=S.tasks.filter(t=>t.done&&t.doneAt===TODAY).length+todayLogs;
- return `<div class="stats"><div class="stat a"><b>${todayDone}</b><span>Selesai hari ini</span></div><div class="stat"><b>${td.length}</b><span>Tugas hari ini</span></div></div>
- <div class="card"><h2>Catat kegiatan hari ini</h2>
- <div class="grid"><div><label>Topik</label><select id="ltp">${topicOpts('')}</select></div><div><label>Tanggal</label><input type="date" id="ld" value="${TODAY}"></div></div>
- <label>Kegiatan yang dikerjakan</label><textarea id="lt" placeholder="Contoh: Verifikasi 12 sasaran tracing CKG di Puskesmas X. Tugas harian: Mengingatkan grup zero reporting."></textarea>
- <div style="margin-top:8px"><button class="pri" onclick="addLog()">Simpan catatan</button></div></div>
- <div class="card"><h2>Tugas jatuh tempo hari ini</h2>
- ${td.length?td.sort((x,y)=>x.due>y.due?1:-1).map(t=>`<div class="row"><input type="checkbox" class="chk" onchange="toggle('${t.id}')"><div class="m"><div class="t">${esc(t.title)}</div><div class="meta">${t.due?fmt(t.due):''} - <span class="tag">${esc(tn(t.topic))}</span></div>${t.note?`<div class="meta">${esc(t.note)}</div>`:''}</div></div>`).join(''):'<div class="empty">Tidak ada tugas yang jatuh tempo hari ini.</div>'}
- </div>`;
+ const total=S.tasks.length,done=S.tasks.filter(t=>t.done).length,open=S.tasks.filter(t=>!t.done).length;
+ const overdue=S.tasks.filter(t=>!t.done&&t.due&&t.due<TODAY).length;
+ const pct=total?Math.round(done/total*100):0;
+ const selectedTasks=S.tasks.filter(t=>t.due===selectedCalendarDate).sort((a,b)=>(a.done?1:0)-(b.done?1:0));
+ const selectedLogs=S.logs.filter(l=>l.date===selectedCalendarDate);
+ const upcoming=S.tasks.filter(t=>!t.done&&t.due&&t.due>=TODAY).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ const kpi=(n,label,cls='')=>`<div class="stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
+ return `<div class="stats">${kpi(total,'Total tugas')}${kpi(done,'Selesai','a')}${kpi(open,'Belum selesai')}${kpi(overdue,'Terlambat','overdue')}</div>
+ <div class="card"><h2>Progres penyelesaian tugas</h2><div class="flex" style="justify-content:space-between;margin-bottom:7px"><strong>${pct}% selesai</strong><span class="meta">${done} dari ${total} tugas</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="meta" style="margin-top:6px">Progres dihitung dari seluruh tugas yang tersimpan. Tugas terlambat adalah tugas belum selesai dengan tenggat sebelum hari ini.</div></div>
+ <div class="card"><div class="calendar-head"><div><h2 style="margin:0">Kalender agenda</h2><div class="meta">Pilih tanggal untuk melihat tugas dan catatan.</div></div><div class="flex"><button class="sm" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button><strong style="min-width:120px;text-align:center">${monthLabel(calendarMonth)}</strong><button class="sm" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya">›</button></div></div>${calendarMarkup()}<div class="calendar-detail"><div class="flex" style="justify-content:space-between"><strong>${new Date(selectedCalendarDate+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</strong><button class="sm" onclick="selectedCalendarDate=TODAY;calendarMonth=TODAY.slice(0,7)+'-01';render()">Hari ini</button></div>${selectedTasks.length?selectedTasks.map(t=>taskRow(t,true,true)).join(''):'<div class="empty">Tidak ada tugas pada tanggal ini.</div>'}${selectedLogs.length?`<div style="margin-top:8px"><strong class="meta">Catatan kegiatan</strong>${selectedLogs.map(l=>`<div class="row"><div class="m"><span class="tag">${esc(tn(l.topic))}</span>${esc(l.text)}</div></div>`).join('')}</div>`:''}</div></div>
+ <div class="card"><h2>Agenda dan tenggat terdekat</h2>${upcoming.length?upcoming.map(t=>`<div class="row"><div class="m"><div class="t">${esc(t.title)}</div><div class="meta"><span class="tag">${esc(tn(t.topic))}</span><span class="tag ${t.due===TODAY?'a':''}">${t.due===TODAY?'Hari ini · ':''}${fmt(t.due)}</span></div>${t.note?`<div class="meta">${esc(t.note)}</div>`:''}</div><button class="sm" onclick="editTask('${t.id}')">Edit</button></div>`).join(''):'<div class="empty">Tidak ada tenggat mendatang.</div>'}</div>
+ <div class="card"><h2>Catat kegiatan hari ini</h2><div class="grid"><div><label>Topik</label><select id="ltp">${topicOpts('')}</select></div><div><label>Tanggal</label><input type="date" id="ld" value="${TODAY}"></div></div><label>Kegiatan yang dikerjakan</label><textarea id="lt" placeholder="Contoh: Verifikasi sasaran tracing CKG di Puskesmas."></textarea><div style="margin-top:8px"><button class="pri" onclick="addLog()">Simpan catatan</button></div></div>`;
 }
 
 function vTasks(){
@@ -836,65 +845,42 @@ function vRef(){
  <div style="margin-top:8px"><button class="btn-plus" onclick="addRef()">+ Tambah referensi</button></div></div>`;
 }
 
-function addAccount(type){
- const name=prompt('Nama akun:');if(!name)return;
- const web=prompt('Link website:');if(!web)return;
- if(type==='sitb'){
-  const items=[];
-  while(true){
-   const item=prompt('Tambah item (nama petugas):');if(!item)break;
-   const faskes=prompt('Faskes:');if(!faskes)break;
-   const no=prompt('No HP:');if(!no)break;
-   const user=prompt('Username:');if(!user)break;
-   const pass=prompt('Password:');if(!pass)break;
-   items.push({id:uid(),name:item,faskes:faskes,no:no,user:user,pass:pass});
-  }
-  S.accounts.push({id:uid(),type:'sitb',name:name,web:web,items:items});
- }else{
-  const user=prompt('Username:');if(!user)return;
-  const pass=prompt('Password:');if(!pass)return;
-  S.accounts.push({id:uid(),type:'etibi',name:name,web:web,user:user,pass:pass});
- }
- save();render()
+function addAccount(type='custom'){
+ const name=prompt('Nama akun atau aplikasi:');if(!name||!name.trim())return;
+ const web=prompt('Alamat website (URL):','https://');if(web===null)return;
+ const user=prompt('Username / ID akun (boleh dikosongkan):','');if(user===null)return;
+ const pass=prompt('Password / catatan akses (boleh dikosongkan):','');if(pass===null)return;
+ const normalized=(web||'').trim();
+ if(normalized&&!/^https?:\/\//i.test(normalized)){alert('Alamat website harus diawali http:// atau https://');return}
+ S.accounts=S.accounts||[];
+ S.accounts.push({id:uid(),type:'custom',name:name.trim(),web:normalized,user:user,pass:pass,items:[]});
+ save();render();
 }
-
 function editAccount(id){
  const acc=S.accounts.find(a=>a.id===id);if(!acc)return;
- const name=prompt('Edit nama akun:',acc.name);if(name===null)return;
- const web=prompt('Edit website:',acc.web);if(web===null)return;
- acc.name=name;acc.web=web;
- if(acc.type==='sitb' && acc.items){
-  acc.items.forEach((item,idx)=>{
-   const n=prompt('Edit nama petugas:',item.name);if(n===null)return;
-   const f=prompt('Edit faskes:',item.faskes);if(f===null)return;
-   const no=prompt('Edit no HP:',item.no);if(no===null)return;
-   const u=prompt('Edit user:',item.user);if(u===null)return;
-   const p=prompt('Edit password:',item.pass);if(p===null)return;
-   acc.items[idx]={id:item.id,name:n,faskes:f,no:no,user:u,pass:p};
-  });
- }else if(acc.type==='etibi'){
-  const u=prompt('Edit username:',acc.user);if(u===null)return;
-  const p=prompt('Edit password:',acc.pass);if(p===null)return;
-  acc.user=u;acc.pass=p;
- }
- save();render()
+ const name=prompt('Nama akun:',acc.name);if(name===null)return;
+ const web=prompt('Alamat website:',acc.web||'');if(web===null)return;
+ const user=prompt('Username / ID akun:',acc.user||'');if(user===null)return;
+ const pass=prompt('Password / catatan akses:',acc.pass||'');if(pass===null)return;
+ if(web.trim()&&!/^https?:\/\//i.test(web.trim())){alert('Alamat website harus diawali http:// atau https://');return}
+ acc.name=name.trim();acc.web=web.trim();acc.user=user;acc.pass=pass;
+ save();render();
 }
 
 function delAccount(id){S.accounts=S.accounts.filter(a=>a.id!==id);save();render()}
 function delAccountItem(accId,itemId){const acc=S.accounts.find(a=>a.id===accId);if(acc)acc.items=acc.items.filter(i=>i.id!==itemId);save();render()}
 
 function vAccount(){
- return `<div class="card"><h2>Akun & Akses</h2>
- <div class="grid" style="margin-bottom:8px">
- <button class="btn-plus" onclick="addAccount('sitb')">+ SITB</button>
- <button class="btn-plus" onclick="addAccount('etibi')">+ e-TIBI</button>
- </div>
- ${S.accounts.map(acc=>`<div class="ref-cred">
- <div style="margin-bottom:8px"><strong>${esc(acc.name)}</strong> <span style="float:right"><button class="sm" onclick="editAccount('${acc.id}')">Edit</button> <button class="sm" onclick="delAccount('${acc.id}')">Hapus</button></span></div>
- <a href="${esc(acc.web)}" target="_blank" rel="noopener" style="color:var(--ac);display:block;margin-bottom:6px;font-size:12px">${esc(acc.web)}</a>
- ${acc.type==='sitb'?`<div style="margin-top:6px"><small style="color:var(--mu);font-weight:600">Daftar Petugas:</small><div style="margin-top:4px">${acc.items.length?acc.items.map(i=>`<div style="background:var(--bd);border-radius:6px;padding:6px;margin-bottom:4px;font-size:12px"><strong>${esc(i.name)}</strong> (${esc(i.faskes)})<br><small>${esc(i.no)}</small><div style="margin-top:2px"><small>User: ${esc(i.user)}</small></div><button class="sm" onclick="delAccountItem('${acc.id}','${i.id}')" style="margin-top:4px">Hapus</button></div>`).join(''):'<div class="empty">Belum ada petugas.</div>'}</div></div>`:'<div style="margin-top:6px"><small>User: ${esc(acc.user)}</small></div>'}
- </div>`).join('')}
- </div>`;
+ S.accounts=S.accounts||[];
+ return `<div class="card"><div class="flex" style="justify-content:space-between;align-items:center"><h2>Akun & Akses</h2><button class="pri" onclick="addAccount()">+ Tambah akun</button></div>
+ <p class="meta">Tambahkan akun aplikasi atau layanan sebanyak yang diperlukan. Setiap akun memiliki nama, tautan, username, dan catatan akses sendiri.</p>
+ ${S.accounts.length?S.accounts.map(acc=>`<div class="ref-cred"><div class="flex" style="justify-content:space-between"><strong>${esc(acc.name)}</strong><div class="flex"><button class="sm" onclick="editAccount('${acc.id}')">Edit</button><button class="sm" onclick="delAccount('${acc.id}')">Hapus</button></div></div>
+ ${acc.web?`<a href="${esc(acc.web)}" target="_blank" rel="noopener" style="color:var(--ac);display:block;margin:6px 0;font-size:12px;overflow-wrap:anywhere">${esc(acc.web)}</a>`:''}
+ ${acc.user?`<div class="meta">Username / ID: ${esc(acc.user)}</div>`:''}
+ ${acc.pass?`<div class="meta">Password / catatan akses: tersimpan (disamarkan)</div>`:''}
+ ${acc.type==='sitb'&&Array.isArray(acc.items)&&acc.items.length?`<div class="meta" style="margin-top:6px">${acc.items.length} data petugas SITB tersimpan.</div>`:''}
+ </div>`).join(''):'<div class="empty">Belum ada akun. Gunakan tombol Tambah akun untuk menambahkan akun pertama.</div>'}
+ <div class="meta" style="margin-top:10px">Catatan penyimpanan: data akun saat ini tersimpan di penyimpanan lokal browser pada perangkat ini, bukan di Supabase. Data tidak otomatis muncul di browser atau perangkat lain. Hindari menyimpan password penting di sini; gunakan pengelola password khusus untuk kredensial sensitif.</div></div>`;
 }
 
 function vBackup(){
