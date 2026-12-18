@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm install",
+  "env": {
+    "BOT_TOKEN": "@BOT_TOKEN",
+    "DASHBOARD_URL": "@DASHBOARD_URL",
+    "WEBHOOK_URL": "@WEBHOOK_URL"
+  }
+}
