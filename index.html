@@ -428,25 +428,25 @@ input,select,textarea{background:var(--card);border:1px solid var(--bd);border-r
 textarea{min-height:70px;resize:vertical}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
+.stat b{display:block;font-size:19px;line-height:1.2}.stat span{font-size:11px;color:var(--mu)}
 .stat.a b{color:var(--green)}
 .stat.overdue b{color:var(--red)}
 .progress-track{height:12px;background:var(--bd);border-radius:99px;overflow:hidden}
 .progress-fill{height:100%;background:var(--ac);border-radius:99px;transition:width .2s}
 .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:720px}
 .calendar-weekday{text-align:center;font-size:11px;font-weight:700;color:var(--mu);padding:5px 0}
-.calendar-day{min-height:58px;padding:5px 3px;border:1px solid var(--bd);border-radius:8px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.calendar-day{min-height:42px;padding:3px 2px;border:1px solid var(--bd);border-radius:8px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
 .calendar-day.outside{opacity:.35}
 .calendar-day.today{border:2px solid var(--ac)}
 .calendar-day.selected{background:var(--acb);border:2px solid var(--ac);font-weight:700}
 .calendar-day .day-count{font-size:10px;line-height:1.2;color:var(--ac);font-weight:700}
 .calendar-day.has-overdue .day-count{color:var(--red)}
 .calendar-day:disabled{cursor:default;opacity:.35}
-.calendar-detail{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd)}
-@media(max-width:520px){.calendar-day{min-height:48px;padding:4px 1px}.calendar-grid{gap:3px}.calendar-day .day-count{font-size:9px}}
+.calendar-detail{margin-top:9px;padding:9px;border-radius:10px;background:var(--bg);border:1px solid var(--bd)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-day{min-height:40px;padding:3px 1px}.calendar-grid{gap:3px}.calendar-day .day-count{font-size:9px}}
 .row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd)}
 .row:first-of-type{border-top:0}
 .row .m{flex:1;min-width:0}.t{font-weight:600}.t.d{text-decoration:line-through;color:var(--mu)}
@@ -763,13 +763,11 @@ function vHome(){
  const pct=total?Math.round(done/total*100):0;
  const selectedTasks=S.tasks.filter(t=>t.due===selectedCalendarDate).sort((a,b)=>(a.done?1:0)-(b.done?1:0));
  const selectedLogs=S.logs.filter(l=>l.date===selectedCalendarDate);
- const upcoming=S.tasks.filter(t=>!t.done&&t.due&&t.due>=TODAY).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
  const kpi=(n,label,cls='')=>`<div class="stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
- return `<div class="stats">${kpi(total,'Total tugas')}${kpi(done,'Selesai','a')}${kpi(open,'Belum selesai')}${kpi(overdue,'Terlambat','overdue')}</div>
- <div class="card"><h2>Progres penyelesaian tugas</h2><div class="flex" style="justify-content:space-between;margin-bottom:7px"><strong>${pct}% selesai</strong><span class="meta">${done} dari ${total} tugas</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="meta" style="margin-top:6px">Progres dihitung dari seluruh tugas yang tersimpan. Tugas terlambat adalah tugas belum selesai dengan tenggat sebelum hari ini.</div></div>
- <div class="card"><div class="calendar-head"><div><h2 style="margin:0">Kalender agenda</h2><div class="meta">Pilih tanggal untuk melihat tugas dan catatan.</div></div><div class="flex"><button class="sm" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button><strong style="min-width:120px;text-align:center">${monthLabel(calendarMonth)}</strong><button class="sm" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya">›</button></div></div>${calendarMarkup()}<div class="calendar-detail"><div class="flex" style="justify-content:space-between"><strong>${new Date(selectedCalendarDate+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</strong><button class="sm" onclick="selectedCalendarDate=TODAY;calendarMonth=TODAY.slice(0,7)+'-01';render()">Hari ini</button></div>${selectedTasks.length?selectedTasks.map(t=>taskRow(t,true,true)).join(''):'<div class="empty">Tidak ada tugas pada tanggal ini.</div>'}${selectedLogs.length?`<div style="margin-top:8px"><strong class="meta">Catatan kegiatan</strong>${selectedLogs.map(l=>`<div class="row"><div class="m"><span class="tag">${esc(tn(l.topic))}</span>${esc(l.text)}</div></div>`).join('')}</div>`:''}</div></div>
- <div class="card"><h2>Agenda dan tenggat terdekat</h2>${upcoming.length?upcoming.map(t=>`<div class="row"><div class="m"><div class="t">${esc(t.title)}</div><div class="meta"><span class="tag">${esc(tn(t.topic))}</span><span class="tag ${t.due===TODAY?'a':''}">${t.due===TODAY?'Hari ini · ':''}${fmt(t.due)}</span></div>${t.note?`<div class="meta">${esc(t.note)}</div>`:''}</div><button class="sm" onclick="editTask('${t.id}')">Edit</button></div>`).join(''):'<div class="empty">Tidak ada tenggat mendatang.</div>'}</div>
- <div class="card"><h2>Catat kegiatan hari ini</h2><div class="grid"><div><label>Topik</label><select id="ltp">${topicOpts('')}</select></div><div><label>Tanggal</label><input type="date" id="ld" value="${TODAY}"></div></div><label>Kegiatan yang dikerjakan</label><textarea id="lt" placeholder="Contoh: Verifikasi sasaran tracing CKG di Puskesmas."></textarea><div style="margin-top:8px"><button class="pri" onclick="addLog()">Simpan catatan</button></div></div>`;
+ return `<div class="card"><h2>Catat kegiatan hari ini</h2><div class="grid"><div><label>Topik</label><select id="ltp">${topicOpts('')}</select></div><div><label>Tanggal</label><input type="date" id="ld" value="${TODAY}"></div></div><label>Kegiatan yang dikerjakan</label><textarea id="lt" placeholder="Contoh: Verifikasi sasaran tracing CKG di Puskesmas."></textarea><div style="margin-top:8px"><button class="pri" onclick="addLog()">Simpan catatan</button></div></div>
+ <div class="stats">${kpi(total,'Total tugas')}${kpi(done,'Selesai','a')}${kpi(open,'Belum selesai')}${kpi(overdue,'Terlambat','overdue')}</div>
+ <div class="card"><h2>Progres penyelesaian tugas</h2><div class="flex" style="justify-content:space-between;margin-bottom:7px"><strong>${pct}% selesai</strong><span class="meta">${done} dari ${total} tugas</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="meta" style="margin-top:6px">Tugas terlambat adalah tugas yang tenggatnya sudah lewat dan statusnya belum selesai.</div></div>
+ <div class="card" style="max-width:780px"><div class="calendar-head"><div><h2 style="margin:0">Kalender kegiatan</h2><div class="meta">Pilih tanggal untuk melihat tugas dan catatan kegiatan.</div></div><div class="flex"><button class="sm" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button><strong style="min-width:120px;text-align:center">${monthLabel(calendarMonth)}</strong><button class="sm" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya">›</button></div></div>${calendarMarkup()}<div class="calendar-detail"><div class="flex" style="justify-content:space-between"><strong>${new Date(selectedCalendarDate+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</strong><button class="sm" onclick="selectedCalendarDate=TODAY;calendarMonth=TODAY.slice(0,7)+'-01';render()">Hari ini</button></div>${selectedTasks.length?selectedTasks.map(t=>taskRow(t,true,true)).join(''):'<div class="empty">Tidak ada tugas pada tanggal ini.</div>'}${selectedLogs.length?`<div style="margin-top:8px"><strong class="meta">Catatan kegiatan</strong>${selectedLogs.map(l=>`<div class="row"><div class="m"><span class="tag">${esc(tn(l.topic))}</span>${esc(l.text)}</div></div>`).join('')}</div>`:''}</div></div>`;
 }
 
 function vTasks(){
